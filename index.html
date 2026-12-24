@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#04060a">
+<title>NIGHT WATCH: PROTOCOL 5</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="state-boot">
+<div id="app">
+
+  <header id="topbar">
+    <div id="brand">SENTRA <span>VT-5</span> // NIGHT WATCH</div>
+    <div id="phaseChip" class="chipStatic">PHASE 1 — MONITORING</div>
+    <div id="topBtns">
+      <button id="btnMute" class="tbtn" type="button" aria-pressed="false" title="Mute [M]">SND ON</button>
+      <button id="btnPause" class="tbtn" type="button" title="Hold [P]">HOLD</button>
+      <button id="btnCfg" class="tbtn" type="button" title="Settings">CFG</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <div id="monitor">
+      <div id="bezel">
+        <div class="screw s1"></div><div class="screw s2"></div>
+        <div class="screw s3"></div><div class="screw s4"></div>
+        <div id="feedwrap">
+          <canvas id="feed"></canvas>
+          <div id="hud">
+            <div class="hudRow top">
+              <div id="hudCam">CAM 01 <span id="hudLoc">NORTHERN FOREST</span></div>
+              <div id="hudRight"><span id="hudRec">● REC</span> <span id="hudClock">00:00</span></div>
+            </div>
+            <div class="hudRow bot">
+              <div><span id="hudSig">SIG ▮▮▮▮▯</span> · <span id="hudProto">PROTOCOL: STABLE</span></div>
+              <div id="hudInc">INCIDENTS 0/8</div>
+            </div>
+          </div>
+          <div id="toast"><div id="toastTitle"></div><div id="toastDesc"></div></div>
+          <div id="lostNote">VIDEO SIGNAL LOST — REACQUIRING…</div>
+        </div>
+        <div id="deck">
+          <div id="camBtns">
+            <button class="camBtn" data-cam="0" type="button"><b>01</b><i>FOREST N</i></button>
+            <button class="camBtn" data-cam="1" type="button"><b>02</b><i>WEST WING</i></button>
+            <button class="camBtn" data-cam="2" type="button"><b>03</b><i>COURTYARD</i></button>
+            <button class="camBtn" data-cam="3" type="button"><b>04</b><i>LOBBY</i></button>
+            <button class="camBtn" data-cam="4" type="button"><b>05</b><i>DEEP FOREST</i></button>
+          </div>
+          <div id="deckRow">
+            <div id="intWrap" title="Protocol integrity"><div id="intBar"></div></div>
+            <div id="deckHint">CLICK / TAP ANOMALIES TO LOG · KEYS 1–5</div>
+            <div id="pwrLed"><span class="led"></span>PWR</div>
+          </div>
+          <div id="ticker">[00:00] MONITORING…</div>
+        </div>
+        <div id="bezelLabel">SENTRA ANALOG MONITOR · MODEL VT-5 · 60Hz INTERLACED</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- SCREENS -->
+  <div id="preload" class="scr on"><div class="preTxt">ACQUIRING SIGNAL<span class="caret">▮</span></div></div>
+
+  <div id="scrBoot" class="scr"><pre id="bootText"></pre><div id="bootSkip">TAP TO SKIP</div></div>
+
+  <div id="scrMenu" class="scr menuScr">
+    <div id="menuInner">
+      <div id="menuKicker">SENTRA SECURITY SYSTEMS · NIGHT OPERATOR TERMINAL</div>
+      <h1 id="menuTitle">NIGHT WATCH</h1>
+      <div id="menuSub">PROTOCOL 5</div>
+      <div id="menuBtns">
+        <button id="btnStart" class="btn primary" type="button">START SHIFT</button>
+        <button id="btnHow" class="btn" type="button">HOW TO PLAY</button>
+        <button id="btnAudio" class="btn" type="button">AUDIO SETTINGS</button>
+        <button id="btnGfx" class="btn" type="button">GRAPHICS SETTINGS</button>
+      </div>
+      <div id="menuFoot">ALDER PINES HOTEL · PROPERTY SEALED 2019 · HEADPHONES RECOMMENDED</div>
+    </div>
+  </div>
+
+  <div id="scrBrief" class="scr">
+    <div class="panel">
+      <h2>SHIFT BRIEFING</h2>
+      <p class="brief">You are the night operator for the <b>Alder Pines Hotel</b>, sealed since 2019. Five cameras. One shift: <b>00:00 → 06:00</b>.</p>
+      <p class="brief">Watch every feed. If something changes — a door, a light, a shape, a sound — <b>click it</b> to log the incident. Audio events are flagged by camera in the ticker: click where the sound originates.</p>
+      <p class="brief">Document <b id="briefReq">8</b> incidents before dawn. Letting events lapse degrades <b>PROTOCOL INTEGRITY</b>. At zero, the connection is lost.</p>
+      <p class="brief dim">Trust your eyes. Trust your ears. Do not trust the quiet.</p>
+      <div class="row" id="diffRow">
+        <button class="chip" data-diff="casual" type="button">CASUAL</button>
+        <button class="chip on" data-diff="standard" type="button">STANDARD</button>
+        <button class="chip" data-diff="hard" type="button">HARD</button>
+      </div>
+      <div class="row">
+        <button id="btnBegin" class="btn primary" type="button">BEGIN MONITORING</button>
+        <button id="btnBriefBack" class="btn ghost" type="button">BACK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="scrHow" class="scr">
+    <div class="panel">
+      <h2>OPERATOR MANUAL</h2>
+      <div class="howGrid">
+        <span>SWITCH FEED</span><span>Keys <b>1–5</b> or the deck buttons</span>
+        <span>LOG INCIDENT</span><span><b>Click / tap</b> the changed object or figure</span>
+        <span>AUDIO EVENTS</span><span>Ticker marks the camera — click the sound's source</span>
+        <span>HOLD / RESUME</span><span><b>P</b> or <b>Esc</b></span>
+        <span>MUTE</span><span><b>M</b> or the SND button</span>
+      </div>
+      <p class="brief dim">The night has three phases: MONITORING → SIGNAL INSTABILITY → PROTOCOL FAILURE. Events grow stranger and faster. Critical events (figures, opened doors, the gate) cost heavy integrity if they lapse. False reports cost a little.</p>
+      <p class="brief dim">Some things are only there while you watch.</p>
+      <div class="row"><button id="btnHowBack" class="btn" type="button">BACK</button></div>
+    </div>
+  </div>
+
+  <div id="scrSettings" class="scr">
+    <div class="panel">
+      <h2 id="setTitle">SETTINGS</h2>
+      <div class="setBlock" id="setAudio">
+        <h3>AUDIO</h3>
+        <label class="sRow">MASTER <input id="rngMaster" type="range" min="0" max="100" value="80"><output id="outMaster">80</output></label>
+        <label class="sRow">AMBIENCE <input id="rngAmb" type="range" min="0" max="100" value="70"><output id="outAmb">70</output></label>
+        <label class="sRow">EFFECTS <input id="rngSfx" type="range" min="0" max="100" value="80"><output id="outSfx">80</output></label>
+        <label class="cRow"><input id="chkReduced" type="checkbox"> REDUCED INTENSITY AUDIO</label>
+      </div>
+      <div class="setBlock" id="setGfx">
+        <h3>GRAPHICS</h3>
+        <div class="row" id="gfxRow">
+          <button class="chip" data-gfx="low" type="button">LOW</button>
+          <button class="chip on" data-gfx="med" type="button">MEDIUM</button>
+          <button class="chip" data-gfx="high" type="button">HIGH</button>
+        </div>
+        <label class="cRow"><input id="chkAdaptive" type="checkbox" checked> ADAPTIVE RESOLUTION</label>
+        <label class="cRow"><input id="chkScan" type="checkbox" checked> CRT SCANLINES</label>
+        <label class="cRow"><input id="chkJitter" type="checkbox" checked> PSX VERTEX JITTER</label>
+      </div>
+      <div class="row"><button id="btnSetBack" class="btn" type="button">BACK</button></div>
+    </div>
+  </div>
+
+  <div id="scrPause" class="scr">
+    <div class="panel center">
+      <h2 id="pauseTitle">SIGNAL HELD</h2>
+      <p class="brief dim" id="pauseNote">The tape keeps rolling. The night does not wait forever.</p>
+      <div class="col">
+        <button id="btnResume" class="btn primary" type="button">RESUME FEED</button>
+        <button id="btnCfgP" class="btn" type="button">SETTINGS</button>
+        <button id="btnRestartP" class="btn" type="button">RESTART SHIFT</button>
+        <button id="btnMenuP" class="btn ghost" type="button">QUIT TO MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="scrEnd" class="scr endScr">
+    <div class="panel center" id="endPanel">
+      <h2 id="endTitle">SHIFT COMPLETE</h2>
+      <div id="endSub">INCIDENT ARCHIVE SAVED</div>
+      <div id="endStats"></div>
+      <div id="endRate"></div>
+      <div class="col">
+        <button id="btnRestartE" class="btn primary" type="button">RESTART SHIFT</button>
+        <button id="btnMenuE" class="btn ghost" type="button">MAIN MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="scrErr" class="scr">
+    <div class="panel center">
+      <h2 id="errTitle" class="bad">SIGNAL FAULT</h2>
+      <p class="brief" id="errMsg"></p>
+      <div class="row"><button id="btnErr" class="btn" type="button" onclick="location.reload()">RETRY</button></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var urls=[
+    'https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js',
+    'https://unpkg.com/three@0.149.0/build/three.min.js',
+    'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r149/build/three.min.js'
+  ];
+  var scripts=[
+    'js/Settings.js',
+    'js/AudioEngine.js',
+    'js/PSXRenderer.js',
+    'js/SceneFactory.js',
+    'js/Entity.js',
+    'js/data/anomalies.js',
+    'js/AnomalySystem.js',
+    'js/HorrorDirector.js',
+    'js/CameraSystem.js',
+    'js/UI.js',
+    'js/Game.js',
+    'js/main.js'
+  ];
+  function loadScripts(i){
+    if(i>=scripts.length){
+      try{ NW.main(); }catch(e){ NW.UI.fatal('RUNTIME FAULT', String(e && e.message || e)); }
+      return;
+    }
+    var s=document.createElement('script');
+    s.src=scripts[i];
+    s.onload=function(){ loadScripts(i+1); };
+    s.onerror=function(){ NW.UI.fatal('SIGNAL ACQUISITION FAILED','Could not load application script: '+scripts[i]); };
+    document.head.appendChild(s);
+  }
+  function next(i){
+    if(i>=urls.length){ NW.UI.fatal('SIGNAL ACQUISITION FAILED','The 3D engine (Three.js) could not be loaded from any CDN. Check your internet connection, then retry.'); return; }
+    var s=document.createElement('script'); s.src=urls[i];
+    s.onload=loadScripts.bind(null,0);
+    s.onerror=function(){ next(i+1); };
+    document.head.appendChild(s);
+  }
+  next(0);
+})();
+</script>
+</body>
+</html>
